@@ -10,23 +10,23 @@ export function isReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Feedback spring natural em botões e pílulas interativas. */
+/** Feedback spring criticamente amortecido (Apple HIG: bounce 0, interruptível). */
 export function springPress(element: HTMLElement | null): void {
   if (!element || isReducedMotion()) return;
   animate(
     element,
-    { scale: [0.96, 1.02, 1] },
-    { type: spring, stiffness: 520, damping: 24, mass: 0.6 }
+    { scale: [0.97, 1] },
+    { type: spring, bounce: 0, duration: 0.28 }
   );
 }
 
-/** Anima a entrada de um dropdown ou popover com física spring leve. */
+/** Anima a entrada de um dropdown ou popover a partir da origem sem overshoot. */
 export function springPopoverIn(element: HTMLElement | null): void {
   if (!element || isReducedMotion()) return;
   animate(
     element,
     { opacity: [0, 1], y: [-6, 0], scale: [0.97, 1] },
-    { type: spring, stiffness: 460, damping: 28, mass: 0.55 }
+    { type: spring, bounce: 0, duration: 0.32 }
   );
 }
 
@@ -35,15 +35,15 @@ export function springHighlight(element: HTMLElement | null): void {
   if (!element || isReducedMotion()) return;
   animate(
     element,
-    { scale: [1, 1.045, 1] },
-    { type: spring, stiffness: 420, damping: 20, mass: 0.6 }
+    { scale: [1, 1.03, 1] },
+    { type: spring, bounce: 0, duration: 0.34 }
   );
 }
 
 let delegationInstalled = false;
 let cleanupDelegation: (() => void) | null = null;
 
-/** Instala delegação global de micro-interações spring para controles do sistema. */
+/** Instala delegação global de micro-interações táteis (pointer-down imediato + spring bounce: 0). */
 export function initMotionMicroInteractions(): () => void {
   if (typeof document === 'undefined' || isReducedMotion()) {
     return () => {};
@@ -53,19 +53,19 @@ export function initMotionMicroInteractions(): () => void {
   }
 
   const INTERACTIVE_SELECTOR =
-    '.btn, .ct-seg-btn, .ct-filter-pill, .booksy-cat-pill, .folga-day-btn, .day-chip, .slot-btn';
+    '.btn, .icon-btn, .choice, .slot, .ct-seg-btn, .ct-filter-pill, .booksy-cat-pill, .folga-day-btn, .day-chip, .slot-btn, .nav-item';
 
   const onPointerDown = (ev: PointerEvent): void => {
     if (ev.button !== 0) return;
     const target = (ev.target as HTMLElement | null)?.closest?.(INTERACTIVE_SELECTOR) as HTMLElement | null;
     if (!target || (target as HTMLButtonElement).disabled) return;
-    animate(target, { scale: 0.97 }, { duration: 0.09 });
+    animate(target, { scale: 0.97 }, { duration: 0.09, ease: 'easeOut' });
   };
 
   const onPointerUpOrCancel = (ev: PointerEvent): void => {
     const target = (ev.target as HTMLElement | null)?.closest?.(INTERACTIVE_SELECTOR) as HTMLElement | null;
     if (!target) return;
-    animate(target, { scale: 1 }, { type: spring, stiffness: 500, damping: 26, mass: 0.5 });
+    animate(target, { scale: 1 }, { type: spring, bounce: 0, duration: 0.28 });
   };
 
   document.addEventListener('pointerdown', onPointerDown, { passive: true });

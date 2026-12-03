@@ -708,8 +708,18 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  background: #080B12;
-  border-top: 1px solid #1E293B;
+  background: rgba(8, 11, 18, 0.84);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .booksy-sticky-bar {
+    background: #080B12;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .booksy-sticky-bar.hidden {
@@ -2102,4 +2112,53 @@ textarea.control {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-strong);
+}
+
+/* Apple Design: feedback tátil instantâneo em pointer-down, tipografia óptica e acessibilidade */
+h1, h2, h3, .card-title, .booking-card-title {
+  font-optical-sizing: auto;
+}
+
+.btn,
+.icon-btn,
+.choice,
+.slot,
+.day-chip,
+.ct-seg-btn,
+.booksy-cat-pill,
+.nav-item {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease-out;
+}
+
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.choice:active,
+.slot:active:not(:disabled),
+.day-chip:active:not(:disabled),
+.ct-seg-btn:active,
+.booksy-cat-pill:active,
+.nav-item:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+  .btn:active:not(:disabled),
+  .icon-btn:active:not(:disabled),
+  .choice:active,
+  .slot:active:not(:disabled),
+  .day-chip:active:not(:disabled),
+  .ct-seg-btn:active,
+  .booksy-cat-pill:active,
+  .nav-item:active {
+    transform: none !important;
+  }
+  .modal-backdrop,
+  .modal,
+  .toast {
+    animation-duration: 0.01ms !important;
+    transition-property: opacity !important;
+  }
 }

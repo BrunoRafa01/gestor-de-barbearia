@@ -430,12 +430,27 @@ button, .btn, .icon-btn, .nav-item, .choice, .slot, .day-chip, .sidebar-toggle, 
   align-items: center;
   gap: 16px;
   padding: 14px 26px;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border);
+  background: rgba(11, 14, 21, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text);
 }
 
-.topbar-title h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+:root[data-theme="light"] .topbar {
+  background: rgba(248, 250, 252, 0.82);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .topbar {
+    background: var(--bg-secondary);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.topbar-title h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; font-optical-sizing: auto; color: var(--text); }
 .topbar-title p { font-size: 12px; color: var(--text-faint); margin-top: 1px; }
 
 .topbar-actions {
@@ -1240,7 +1255,7 @@ button, .btn, .icon-btn, .nav-item, .choice, .slot, .day-chip, .sidebar-toggle, 
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 100ms ease-out;
   white-space: nowrap;
 }
 
@@ -1249,7 +1264,7 @@ button, .btn, .icon-btn, .nav-item, .choice, .slot, .day-chip, .sidebar-toggle, 
   border-color: var(--border-strong);
 }
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
@@ -4366,8 +4381,18 @@ input[type='date'], input[type='time'] { color-scheme: dark; }
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  background: #080B12;
-  border-top: 1px solid #1E293B;
+  background: rgba(8, 11, 18, 0.84);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .booksy-sticky-bar {
+    background: #080B12;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 .booksy-sticky-bar.hidden {
@@ -5760,4 +5785,53 @@ textarea.control {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-strong);
+}
+
+/* Apple Design: feedback tátil instantâneo em pointer-down, tipografia óptica e acessibilidade */
+h1, h2, h3, .card-title, .booking-card-title {
+  font-optical-sizing: auto;
+}
+
+.btn,
+.icon-btn,
+.choice,
+.slot,
+.day-chip,
+.ct-seg-btn,
+.booksy-cat-pill,
+.nav-item {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease-out;
+}
+
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.choice:active,
+.slot:active:not(:disabled),
+.day-chip:active:not(:disabled),
+.ct-seg-btn:active,
+.booksy-cat-pill:active,
+.nav-item:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+  .btn:active:not(:disabled),
+  .icon-btn:active:not(:disabled),
+  .choice:active,
+  .slot:active:not(:disabled),
+  .day-chip:active:not(:disabled),
+  .ct-seg-btn:active,
+  .booksy-cat-pill:active,
+  .nav-item:active {
+    transform: none !important;
+  }
+  .modal-backdrop,
+  .modal,
+  .toast {
+    animation-duration: 0.01ms !important;
+    transition-property: opacity !important;
+  }
 }

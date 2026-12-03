@@ -483,19 +483,20 @@ export function animateModalOpen(backdrop: HTMLElement, modal: HTMLElement): voi
   const g = getGsap();
   if (!g) return;
 
-  g.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power2.out' });
+  g.killTweensOf([backdrop, modal]);
+  g.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: 'power2.out' });
   g.fromTo(
     modal,
-    { opacity: 0, y: 12, scale: 0.98 },
-    { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out', clearProps: 'transform' }
+    { opacity: 0, y: 10, scale: 0.97 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power3.out', clearProps: 'transform' }
   );
 
   const fields = modal.querySelectorAll('.field, .form-grid > *, .booking-summary > div');
   if (fields.length) {
     g.fromTo(
       fields,
-      { opacity: 0, y: 5 },
-      { opacity: 1, y: 0, duration: 0.18, stagger: 0.018, delay: 0.03, ease: 'power2.out', clearProps: 'transform' }
+      { opacity: 0, y: 4 },
+      { opacity: 1, y: 0, duration: 0.2, stagger: 0.015, delay: 0.02, ease: 'power2.out', clearProps: 'transform' }
     );
   }
 }
@@ -511,12 +512,13 @@ export function animateModalClose(
     return;
   }
 
+  g.killTweensOf(modal ? [backdrop, modal] : backdrop);
   if (modal) {
-    g.to(modal, { opacity: 0, y: 8, scale: 0.985, duration: 0.14, ease: 'power2.in' });
+    g.to(modal, { opacity: 0, y: 6, scale: 0.97, duration: 0.18, ease: 'power2.in' });
   }
   g.to(backdrop, {
     opacity: 0,
-    duration: 0.16,
+    duration: 0.2,
     ease: 'power2.in',
     onComplete: onDone,
   });
